@@ -1,0 +1,30 @@
+package com.firdose.linkedinProject.userService.advices;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.firdose.linkedinProject.userService.exception.ApiError;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+
+@Data
+public class ApiResponse<T> {
+
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime timestamp;
+    private T data;
+    private ApiError apiError;
+
+    public ApiResponse() {
+        this.timestamp = LocalDateTime.now();
+    }
+
+    public ApiResponse(T data) {
+        this();
+        this.data = data;
+    }
+
+    public ApiResponse(ApiError apiError) {
+        this();
+        this.apiError = apiError;
+    }
+}
